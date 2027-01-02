@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tablet Kiosk</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b82f6'/%3E%3Crect x='6' y='8.5' width='20' height='15' rx='2.5' fill='none' stroke='white' stroke-width='2.2'/%3E%3Cpath d='m12.5 16 2.5 2.5 4.5-5' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>Konsol Tablet Kiosk — SMKN 2 Indramayu</title>
+<link rel="icon" type="image/png" href="/logo-smkn2.png">
 <link rel="stylesheet" href="/app.css">
 </head>
 <body>
@@ -25,7 +25,6 @@
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/></symbol>
   <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5M15 8l4 4-4 4M19 12H9"/></symbol>
-  <symbol id="i-brand" viewBox="0 0 32 32"><rect x="6" y="8.5" width="20" height="15" rx="2.5"/><path d="m12.5 16 2.5 2.5 4.5-5"/></symbol>
   <symbol id="i-schedule" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></symbol>
   <symbol id="i-critical" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
@@ -36,34 +35,44 @@
 </svg>
 
 <form id="login" hidden>
-  <svg class="brand" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-brand"/></svg>
-  <h1>Tablet Kiosk</h1>
+  <div class="login-brand">
+    <img class="brand-logo" src="/logo-smkn2.png" alt="Logo SMKN 2 Indramayu">
+    <div>
+      <p class="school-kicker">SMK Negeri 2 Indramayu</p>
+      <h1>Konsol Tablet Kiosk</h1>
+    </div>
+  </div>
   <label class="field">Kata sandi admin
     <input id="password" type="password" autocomplete="current-password" required></label>
   <p id="login-error" class="error" role="alert"></p>
   <button class="primary">Masuk</button>
-  <p class="hint">Lupa? Jalankan ulang server dengan <b>--reset-password</b> untuk membuat yang baru.</p>
+  <p class="hint">Lupa kata sandi? Jalankan ulang server dengan <b>--reset-password</b> untuk membuat yang baru.</p>
 </form>
 
 <div id="app" hidden>
   <header>
-    <svg class="brand" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-brand"/></svg>
-    <div class="title">
-      <h1>Tablet online</h1>
-      <p id="trouble"></p>
-    </div>
-    <span id="live" class="pill good" role="status"><span class="dot"></span><span id="live-text">Server tersambung</span></span>
-    <div class="buttons">
-      <button id="add" class="primary"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Tambah tablet</button>
-      <details id="account" class="menu">
-        <summary aria-label="Menu akun"><svg class="i" aria-hidden="true"><use href="#i-account"/></svg></summary>
-        <div>
-          <button id="open-notify"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg>Notifikasi</button>
-          <button id="open-app"><svg class="i" aria-hidden="true"><use href="#i-install_apk"/></svg>Update aplikasi</button>
-          <button id="change-password"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg>Ganti kata sandi</button>
-          <button id="logout"><svg class="i" aria-hidden="true"><use href="#i-logout"/></svg>Keluar</button>
+    <div class="header-inner">
+      <div class="header-brand">
+        <img class="brand-logo" src="/logo-smkn2.png" alt="Logo SMKN 2 Indramayu">
+        <div class="title">
+          <h1>Konsol Tablet Kiosk</h1>
+          <p class="subtitle">SMK Negeri 2 Indramayu</p>
         </div>
-      </details>
+      </div>
+      <div class="header-right">
+        <span id="live" class="pill good" role="status"><span class="dot"></span><span id="live-text">Server tersambung</span></span>
+        <div class="buttons">
+          <details id="account" class="menu">
+            <summary aria-label="Menu akun"><svg class="i" aria-hidden="true"><use href="#i-account"/></svg></summary>
+            <div>
+              <button id="open-notify"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg>Notifikasi</button>
+              <button id="open-app"><svg class="i" aria-hidden="true"><use href="#i-install_apk"/></svg>Update aplikasi</button>
+              <button id="change-password"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg>Ganti kata sandi</button>
+              <button id="logout"><svg class="i" aria-hidden="true"><use href="#i-logout"/></svg>Keluar</button>
+            </div>
+          </details>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -92,9 +101,12 @@
       <section id="fleet" aria-label="Daftar tablet">
         <div id="filters">
           <div id="groups" role="group" aria-label="Tampilkan grup"></div>
-          <button id="all" class="quiet small"></button>
         </div>
         <ul id="devices"></ul>
+        <div id="fleet-actions" class="fleet-actions">
+          <button id="add" class="primary"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Tambah tablet</button>
+          <button id="all" class="secondary"></button>
+        </div>
       </section>
       <section id="history" aria-labelledby="history-title">
         <div class="history-head">
@@ -196,19 +208,33 @@
 </dialog>
 
 <dialog id="detail" aria-labelledby="detail-title">
-  <h2 id="detail-title"></h2>
-  <img id="detail-shot" alt="Screenshot terakhir">
-  <dl id="detail-info"></dl>
-  <figure id="battery-chart" hidden>
-    <figcaption><span>Baterai 24 jam terakhir</span><span id="battery-eta" class="hint"></span></figcaption>
-    <div class="plot"></div>
-    <p class="legend hint"><span class="swatch charging"></span>Sedang dicas <span class="swatch gap"></span>Tidak terhubung</p>
-  </figure>
-  <section id="detail-events" aria-labelledby="detail-events-title" hidden>
-    <h3 id="detail-events-title">Kejadian terakhir</h3>
-    <ol></ol>
-  </section>
-  <div class="buttons">
+  <div class="detail-head">
+    <h2 id="detail-title"></h2>
+    <button type="button" class="quiet small" data-close aria-label="Tutup dialog">Tutup ✕</button>
+  </div>
+  <div class="detail-top-grid">
+    <div class="detail-shot-wrap">
+      <img id="detail-shot" alt="Screenshot terakhir">
+    </div>
+    <dl id="detail-info"></dl>
+  </div>
+  <div id="detail-history" class="detail-history-row" hidden>
+    <div class="detail-history-head">
+      <h3>Riwayat Tablet</h3>
+    </div>
+    <div class="detail-history-grid">
+      <figure id="battery-chart" hidden>
+        <figcaption><span>Baterai 24 jam terakhir</span><span id="battery-eta" class="hint"></span></figcaption>
+        <div class="plot"></div>
+        <p class="legend hint"><span class="swatch charging"></span>Sedang dicas <span class="swatch gap"></span>Tidak terhubung</p>
+      </figure>
+      <section id="detail-events" aria-labelledby="detail-events-title" hidden>
+        <h3 id="detail-events-title">Kejadian terakhir</h3>
+        <ol></ol>
+      </section>
+    </div>
+  </div>
+  <div class="buttons detail-footer">
     <button id="detail-ring"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg>Bunyikan</button>
     <button id="detail-enforce"></button>
     <button id="detail-lost" class="danger"></button>

@@ -226,8 +226,8 @@ function updateSelection() {
   $('dock').hidden = devices.length === 0;
   $('count').textContent = `${describe(devices)} dipilih`;
   const everything = devices.length > 0 && devices.length === selectable().length;
-  $('all').textContent = everything ? 'Batal pilih semua' : 'Pilih semua';
-  $('all').hidden = selectable().length < 2;
+  $('all').textContent = everything ? 'Batal pilih semua' : 'Pilih semua tablet';
+  $('all').hidden = selectable().length === 0;
 }
 
 function renderGroups() {
@@ -279,17 +279,10 @@ function renderHistory() {
 function render() {
   const { devices } = state;
   const offline = devices.filter((d) => !d.online);
-  const low = devices.filter((d) => d.online && d.battery && d.battery.level <= 20 && !d.battery.charging);
-  const attention = (state.alerts?.open ?? []).filter((a) => a.kind !== 'offline');
   $('stat-total').textContent = devices.length;
   $('stat-online').textContent = devices.length - offline.length;
   $('stat-offline').textContent = offline.length;
   $('stat-pending').textContent = state.pending_commands;
-  $('trouble').textContent = [
-    offline.length && `${describe(offline)} tidak terhubung.`,
-    low.length && `Baterai ${describe(low)} hampir habis.`,
-    !low.length && attention.length && `${attention.length} hal perlu perhatian.`,
-  ].filter(Boolean).join(' ') || (devices.length ? 'Ketuk tablet untuk memilih, lalu pilih aksinya di bawah.' : '');
 
   renderGroups();
   for (const id of tiles.keys()) if (!devices.some((d) => d.id === id)) tiles.delete(id);
@@ -305,13 +298,15 @@ function render() {
 
 /** Says whether the figures on screen are current, and since when they are not. */
 let updatedAt = null;
+let wasLive = true;
 function showLive(ok, reason = '') {
   if (ok) updatedAt = new Date();
   const label = ok ? 'Server tersambung' : 'Server terputus';
   $('live').className = `pill ${ok ? 'good' : 'bad'}`;
   $('live').title = `${reason} Data terakhir pukul ${updatedAt?.toLocaleTimeString('id-ID') ?? '-'}`.trim();
   if ($('live-text').textContent !== label) $('live-text').textContent = label;
-  if (!ok) $('trouble').textContent = reason;
+  if (!ok && wasLive && reason) notice(reason, true);
+  wasLive = ok;
 }
 
 async function refresh() {
@@ -949,21 +944,24 @@ function drawBattery(plot, samples) {
     tip.hidden = true;
   };
 
-  // The same readings as a table, one per hour, for whoever cannot use the chart.
+  // The same readings as a table, one per hour, with always-visible column headers.
   const hourly = new Map();
   for (const p of points) hourly.set(new Date(p.t).getHours() + new Date(p.t).toDateString(), p);
-  const table = el('details', { className: 'table-view' }, el('summary', { textContent: 'Lihat angkanya' }),
-    el('table', {},
-      el('thead', {}, el('tr', {}, ...['Pukul', 'Baterai', 'Dicas', 'Layar'].map((h) => el('th', { textContent: h })))),
-      el('tbody', {}, ...[...hourly.values()].reverse().map((p) => el('tr', {},
-        el('td', { textContent: clockText(p.t) }), el('td', { textContent: `${p.battery}%` }),
-        el('td', { textContent: p.charging ? 'Ya' : 'Tidak' }),
-        el('td', { textContent: p.screen_on === null ? '-' : p.screen_on ? 'Nyala' : 'Mati' }))))));
+  const table = el('details', { className: 'table-view', open: true },
+    el('summary', { textContent: 'Tabel Riwayat Baterai (24 Jam)' }),
+    el('div', { className: 'table-scroll' },
+      el('table', {},
+        el('thead', {}, el('tr', {}, ...['Pukul', 'Baterai', 'Status Cas', 'Layar'].map((h) => el('th', { scope: 'col', textContent: h })))),
+        el('tbody', {}, ...[...hourly.values()].reverse().map((p) => el('tr', {},
+          el('td', { textContent: clockText(p.t) }), el('td', { textContent: `${p.battery}%` }),
+          el('td', { textContent: p.charging ? 'Ya' : 'Tidak' }),
+          el('td', { textContent: p.screen_on === null ? '-' : p.screen_on ? 'Nyala' : 'Mati' })))))));
   plot.replaceChildren(chart, tip, table);
 }
 
 let detailId = null;
 async function loadHistory(d) {
+  $('detail-history').hidden = true;
   $('battery-chart').hidden = true;
   $('detail-events').hidden = true;
   let history;
@@ -973,14 +971,17 @@ async function loadHistory(d) {
     return; // the rest of the dialog stands on its own
   }
   if (detailId !== d.id || !$('detail').open) return;
-  if (d.battery && history.samples.length) {
+  const hasBattery = Boolean(d.battery && history.samples.length);
+  const hasEvents = Boolean(history.alerts.length);
+  $('detail-history').hidden = !(hasBattery || hasEvents);
+  if (hasBattery) {
     $('battery-chart').hidden = false;
     $('battery-eta').textContent = d.battery.charging ? 'Sedang dicas'
       : d.battery_eta_min ? `Habis ${about(d.battery_eta_min)}, sekitar pukul ${clockText(Date.now() + d.battery_eta_min * 60_000)}`
         : '';
     drawBattery($('battery-chart').querySelector('.plot'), history.samples);
   }
-  $('detail-events').hidden = !history.alerts.length;
+  $('detail-events').hidden = !hasEvents;
   $('detail-events').querySelector('ol').replaceChildren(
     ...history.alerts.map((a) => alertRow(a, { log: true, name: false })));
 }
@@ -992,6 +993,7 @@ function openDetail(id) {
   const yesNo = (v) => (v === null ? 'Belum diketahui' : v ? 'Ya' : 'Tidak');
   $('detail-title').textContent = d.name;
   $('detail-shot').hidden = !d.screenshot_at;
+  $('detail-shot').parentElement.hidden = !d.screenshot_at;
   if (d.screenshot_at) $('detail-shot').src = `/admin/screenshots/${d.id}?t=${d.screenshot_at}`;
   const rows = [
     ['Grup', d.group],

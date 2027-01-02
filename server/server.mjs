@@ -965,6 +965,11 @@ export function createApp({
       res.setHeader('Content-Type', 'text/css; charset=utf-8');
       return fs.readFileSync(path.join(HERE, 'public', 'app.css'));
     }
+    if (at === 'GET /logo-smkn2.png') {
+      res.setHeader('Content-Type', 'image/png');
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+      return fs.readFileSync(path.join(HERE, 'public', 'logo-smkn2.png'));
+    }
     if ((m = /^GET \/lost\/([a-f0-9-]{36})$/.exec(at))) { // shown by a tablet in lost mode
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       return lostPage(m[1]);
