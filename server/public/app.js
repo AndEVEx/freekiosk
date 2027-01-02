@@ -2,6 +2,30 @@
 'use strict';
 
 const $ = (id) => document.getElementById(id);
+
+// ─── Theme (Light / Dark) ────────────────────────────────────────────────────
+const THEME_KEY = 'kiosk-theme';
+function applyTheme(theme) {
+  const next = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = next;
+  for (const btn of document.querySelectorAll('[data-theme-toggle]')) {
+    const isDark = next === 'dark';
+    btn.setAttribute('aria-pressed', String(isDark));
+    btn.title = isDark ? 'Beralih ke Mode Terang' : 'Beralih ke Mode Gelap';
+    const use = btn.querySelector('use');
+    const span = btn.querySelector('span');
+    if (use) use.setAttribute('href', isDark ? '#i-sun' : '#i-moon');
+    if (span) span.textContent = isDark ? 'Light' : 'Dark';
+  }
+}
+applyTheme(localStorage.getItem(THEME_KEY) || 'light');
+for (const btn of document.querySelectorAll('[data-theme-toggle]')) {
+  btn.onclick = () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem(THEME_KEY, next);
+    applyTheme(next);
+  };
+}
 const selected = new Set();
 const tiles = new Map(); // device id -> { key, node }, so an unchanged tablet is not redrawn
 let state = { devices: [], commands: [], addresses: [] };

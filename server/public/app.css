@@ -3,6 +3,12 @@
   --bg: #eef1f5;
   --panel: #ffffff;
   --raised: #f7f9fc;
+  --th-bg: #e7ecf3;
+  --selected-bg: #f0f5ff;
+  --count-bg: #eff6ff;
+  --count-bd: #bfdbfe;
+  --count-ink: #163a6b;
+  --chart-line: #163a6b;
   --line: #d7dee8;
   --line-strong: #bac4d4;
   --ink: #111827;
@@ -20,6 +26,36 @@
   --red: #be123c;
   --red-bg: #fff1f2;
   --red-bd: #fecdd3;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111317;
+  --panel: #191c22;
+  --raised: #21262e;
+  --th-bg: #252b35;
+  --selected-bg: #1c2738;
+  --count-bg: #1c2b42;
+  --count-bd: #2f4b73;
+  --count-ink: #dbeafe;
+  --chart-line: #60a5fa;
+  --line: #2b313c;
+  --line-strong: #3c4554;
+  --ink: #eef2f6;
+  --soft: #9aa5b5;
+  --navy: #2b5da8;
+  --navy-hover: #356ec4;
+  --blue-text: #93c5fd;
+  --gold: #e0ad1e;
+  --green: #34d399;
+  --green-bg: #0f2924;
+  --green-bd: #1d4e43;
+  --amber: #fbbf24;
+  --amber-bg: #2a210f;
+  --amber-bd: #523e18;
+  --red: #fb7185;
+  --red-bg: #2e141b;
+  --red-bd: #5b2230;
 }
 
 * { box-sizing: border-box; }
@@ -130,6 +166,7 @@ input[type=range] { padding: 0; border: 0; background: none; accent-color: var(-
 }
 #login-error:empty { display: none; }
 .login-brand { display: flex; align-items: center; gap: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.login-brand .title { flex: 1; min-width: 0; }
 .school-kicker { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--navy); }
 
 .brand-logo {
@@ -245,7 +282,7 @@ body:has(#dock:not([hidden])) main { padding-bottom: 185px; }
 #devices > li:has(.tablet[aria-pressed=true]) {
   border-color: var(--navy);
   box-shadow: inset 0 0 0 1px var(--navy);
-  background: #f0f5ff;
+  background: var(--selected-bg);
 }
 #devices > li:has(.tablet[aria-pressed=true])::after {
   content: "";
@@ -382,10 +419,10 @@ body:has(#dock:not([hidden])) main { padding-bottom: 185px; }
 .dock-head .primary { margin-left: auto; }
 #count {
   padding: 4px 10px;
-  border: 1px solid #bfdbfe;
+  border: 1px solid var(--count-bd);
   border-radius: 4px;
-  background: #eff6ff;
-  color: var(--navy);
+  background: var(--count-bg);
+  color: var(--count-ink);
   font-size: 13px;
   font-weight: 700;
   overflow-wrap: anywhere;
@@ -572,7 +609,8 @@ fieldset > span { flex: 1 1 190px; font-weight: 600; font-size: 13.5px; }
   .header-inner, main { padding-left: 14px; padding-right: 14px; }
   .brand-logo { width: 36px; height: 36px; }
   h1 { font-size: 17px; }
-  #live-text { display: none; }
+  #live-text, header .theme-toggle span { display: none; }
+  header .theme-toggle { padding: 4px 8px; }
   #live { padding: 6px; }
   #live .dot { width: 8px; height: 8px; }
   #stats { grid-template-columns: 1fr 1fr; }
@@ -643,8 +681,8 @@ fieldset > span { flex: 1 1 190px; font-weight: 600; font-size: 13.5px; }
 #battery-chart .grid { stroke: var(--line); stroke-width: 1; }
 #battery-chart .threshold { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 4 4; }
 #battery-chart .tick { fill: var(--soft); font-size: 11px; font-variant-numeric: tabular-nums; }
-#battery-chart .line { fill: none; stroke: var(--navy); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-#battery-chart .end { fill: var(--navy); stroke: var(--panel); stroke-width: 2; }
+#battery-chart .line { fill: none; stroke: var(--chart-line); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+#battery-chart .end { fill: var(--chart-line); stroke: var(--panel); stroke-width: 2; }
 #battery-chart .value { fill: var(--ink); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
 #battery-chart .gap { fill: rgb(148 163 184 / 0.16); }
 #battery-chart .charging { fill: var(--green); }
@@ -677,7 +715,7 @@ fieldset > span { flex: 1 1 190px; font-weight: 600; font-size: 13.5px; }
 .table-view thead th {
   position: sticky;
   top: 0;
-  background: #e7ecf3;
+  background: var(--th-bg);
   color: var(--ink);
   font-weight: 700;
   border-bottom: 2px solid var(--line-strong);

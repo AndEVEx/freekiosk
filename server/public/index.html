@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Konsol Tablet Kiosk — SMKN 2 Indramayu</title>
+<title>Kiosk Management — SMKN 2 Indramayu</title>
 <link rel="icon" type="image/png" href="/logo-smkn2.png">
 <link rel="stylesheet" href="/app.css">
 </head>
 <body>
 <svg hidden>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
   <symbol id="i-reload" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8M21 3v5h-5"/></symbol>
   <symbol id="i-screen_on" viewBox="0 0 24 24"><path d="M12 3v9M18.4 6.6a9 9 0 1 1-12.8 0"/></symbol>
   <symbol id="i-screen_off" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
@@ -37,10 +39,13 @@
 <form id="login" hidden>
   <div class="login-brand">
     <img class="brand-logo" src="/logo-smkn2.png" alt="Logo SMKN 2 Indramayu">
-    <div>
+    <div class="title">
       <p class="school-kicker">SMK Negeri 2 Indramayu</p>
-      <h1>Konsol Tablet Kiosk</h1>
+      <h1>Kiosk Management</h1>
     </div>
+    <button type="button" class="theme-toggle small" data-theme-toggle aria-label="Ganti mode tampilan">
+      <svg class="i" aria-hidden="true"><use href="#i-moon"/></svg><span>Dark</span>
+    </button>
   </div>
   <label class="field">Kata sandi admin
     <input id="password" type="password" autocomplete="current-password" required></label>
@@ -55,12 +60,15 @@
       <div class="header-brand">
         <img class="brand-logo" src="/logo-smkn2.png" alt="Logo SMKN 2 Indramayu">
         <div class="title">
-          <h1>Konsol Tablet Kiosk</h1>
+          <h1>Kiosk Management</h1>
           <p class="subtitle">SMK Negeri 2 Indramayu</p>
         </div>
       </div>
       <div class="header-right">
         <span id="live" class="pill good" role="status"><span class="dot"></span><span id="live-text">Server tersambung</span></span>
+        <button type="button" class="theme-toggle small" data-theme-toggle aria-label="Ganti mode tampilan">
+          <svg class="i" aria-hidden="true"><use href="#i-moon"/></svg><span>Dark</span>
+        </button>
         <div class="buttons">
           <details id="account" class="menu">
             <summary aria-label="Menu akun"><svg class="i" aria-hidden="true"><use href="#i-account"/></svg></summary>
